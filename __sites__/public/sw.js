@@ -1,6 +1,6 @@
 /* 文档站的 Service Worker。
  *
- * 刻意做成静态文件 + 构建期打版本号（scripts/stamp-sw.mjs 把 __BUILD_ID__ 换成 commit/时间戳）：
+ * 刻意做成静态文件 + 构建期打版本号（scripts/build-stamp.mjs 把 __BUILD_ID__ 换成构建指纹）：
  * SW 脚本内容一变，浏览器就会装新的 worker 并停在 waiting 状态，
  * 这正是 @jswork/react-pwa-promotion 弹出「新版本已就绪」的触发条件。
  * 所以千万不要在这里调用 skipWaiting()，等用户点按钮走 message 通道。

@@ -31,7 +31,7 @@
     "test:watch": "rstest --watch",
     "typecheck": "tsc --noEmit",
     "doc": "rspress dev",
-    "doc:build": "rspress build && node scripts/stamp-sw.mjs",
+    "doc:build": "rspress build && node scripts/build-stamp.mjs",
     "doc:preview": "rspress preview",
     "release": "release-it"
   },
