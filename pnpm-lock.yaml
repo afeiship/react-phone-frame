@@ -8,6 +8,9 @@ importers:
 
   .:
     devDependencies:
+      '@jswork/react-pwa-promotion':
+        specifier: ^1.0.25
+        version: 1.0.25(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@rsbuild/plugin-react':
         specifier: ^2.1.1
         version: 2.1.1(@rsbuild/core@2.3.8)(@rspack/core@2.3.6(@swc/helpers@0.5.24))
@@ -160,6 +163,12 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@jswork/react-pwa-promotion@1.0.25':
+    resolution: {integrity: sha512-j5LXV/GttDUfdEwcgzXWq/8jmy92sCo8jO3cmhRwCSoj+Ur3ZZrgfsnhs5U0ht0bFvFXNel4HRTQxIieDya11g==}
+    peerDependencies:
+      react: '>=18'
+      react-dom: '>=18'
 
   '@mdx-js/mdx@3.1.1':
     resolution: {integrity: sha512-f6ZO2ifpwAQIpzGWaBQT2TXxPv6z3RBzQKpVftEWN78Vl/YweF1uwussDx8ECAXVtr3Rs89fKyG9YlzUs9DyGQ==}
@@ -2257,6 +2266,11 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.3
       '@jridgewell/sourcemap-codec': 1.6.0
+
+  '@jswork/react-pwa-promotion@1.0.25(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
 
   '@mdx-js/mdx@3.1.1':
     dependencies:

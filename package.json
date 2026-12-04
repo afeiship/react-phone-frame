@@ -31,7 +31,7 @@
     "test:watch": "rstest --watch",
     "typecheck": "tsc --noEmit",
     "doc": "rspress dev",
-    "doc:build": "rspress build",
+    "doc:build": "rspress build && node scripts/stamp-sw.mjs",
     "doc:preview": "rspress preview",
     "release": "release-it"
   },
@@ -40,6 +40,7 @@
     "react-dom": ">=18.0.0"
   },
   "devDependencies": {
+    "@jswork/react-pwa-promotion": "^1.0.25",
     "@rsbuild/plugin-react": "^2.1.1",
     "@rslib/core": "^1.1.1",
     "@rspress/core": "^2.1.6",
