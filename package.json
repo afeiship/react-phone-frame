@@ -1,13 +1,10 @@
 {
   "name": "@jswork/react-phone-frame",
   "version": "0.0.0",
-  "private": true,
-  "type": "module",
   "description": "Render React content inside an iPhone-style frame for demos.",
+  "homepage": "https://afeiship.github.io/react-phone-frame/",
   "license": "MIT",
-  "sideEffects": [
-    "**/*.css"
-  ],
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -16,14 +13,12 @@
     "./style.css": "./dist/style.css",
     "./package.json": "./package.json"
   },
-  "types": "./dist/index.d.ts",
+  "sideEffects": [
+    "**/*.css"
+  ],
   "files": [
     "dist"
   ],
-  "engines": {
-    "node": ">=20"
-  },
-  "packageManager": "pnpm@10.22.0",
   "scripts": {
     "build": "rslib",
     "dev": "rslib --watch",
@@ -59,5 +54,11 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "typescript": "^6.0.3"
-  }
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@10.22.0"
 }
