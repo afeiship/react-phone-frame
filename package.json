@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "@jswork/build-stamp": "1.0.1",
-    "@jswork/react-pwa-promotion": "^1.0.25",
+    "@jswork/react-pwa-promotion": "^1.1.1",
     "@rsbuild/plugin-react": "^2.1.1",
     "@rslib/core": "^1.1.1",
     "@rspress/core": "^2.1.6",
