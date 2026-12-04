@@ -6,11 +6,14 @@ Render React content inside an iPhone-style frame for demos.
 
 ```jsx
 import { PhoneFrame } from '@jswork/react-phone-frame';
+import '@jswork/react-phone-frame/style.css';
 
 <PhoneFrame width={320}>
   <YourMobilePage />
 </PhoneFrame>;
 ```
+
+样式是独立产物 `dist/style.css`，从 `exports["./style.css"]` 引入，JS 里不带样式副作用。
 
 | prop | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |

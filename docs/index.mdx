@@ -47,6 +47,7 @@ pnpm add @jswork/react-phone-frame
 
 ```jsx
 import { PhoneFrame } from '@jswork/react-phone-frame';
+import '@jswork/react-phone-frame/style.css';
 
 export default () => (
   <PhoneFrame width={320}>
@@ -55,7 +56,7 @@ export default () => (
 );
 ```
 
-组件导出时已经带上 `import './style.css'`，无需手动引样式；如果你的构建需要单独抽 CSS，也可以直接 `import '@jswork/react-phone-frame/dist/style.css'`。
+样式是独立产物 `dist/style.css`，通过 `exports["./style.css"]` 暴露，**不会**被 JS 自动注入——引不引、在哪引由使用方决定。
 
 ## 命令
 

@@ -7,6 +7,9 @@ export default defineConfig({
   dts: true,
   output: {
     target: 'web',
+    // 样式单独产出成 dist/style.css，不通过 JS side-effect import 注入；
+    // 使用方自己 `import '<pkg>/style.css'`
+    copy: [{ from: 'src/style.css', to: 'style.css' }],
   },
   plugins: [pluginReact()],
 });

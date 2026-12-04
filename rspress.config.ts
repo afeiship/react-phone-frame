@@ -11,6 +11,8 @@ export default defineConfig({
   lang: 'zh',
   // 部署到 Pages 项目页时把 DOC_BASE 设成 '/<repo-name>/'（对应 Rspress 的 base）
   base: process.env.DOC_BASE || '/',
+  // 组件不自带样式副作用，文档站自己把样式挂进来
+  globalStyles: path.join(__dirname, 'src/style.css'),
   builderConfig: {
     resolve: {
       alias: {
