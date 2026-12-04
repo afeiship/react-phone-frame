@@ -12,7 +12,7 @@
 
 ## 约定
 
-- 单组件库：组件在 `src/PhoneFrame.tsx`，样式在 `src/PhoneFrame.css`，由 `src/index.tsx` 导出。
+- 单组件库：组件在 `src/phone-frame.tsx`，样式在 `src/style.css`，由 `src/index.tsx` 导出。
 - props 的 JSDoc 会被 `@rspress/plugin-api-docgen` 抽成 API 表格，必须写中文说明，默认值用 `@default`。
 - 文档用 mdx，demo 写在 ```` ```jsx preview ```` 代码块里，`export default` 一个无 props 的组件。
 - 类名前缀统一用包名，并同步写到 `data-component` 上。

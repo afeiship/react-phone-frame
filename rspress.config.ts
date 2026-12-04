@@ -22,7 +22,7 @@ export default defineConfig({
   plugins: [
     pluginApiDocgen({
       entries: {
-        PhoneFrame: './src/PhoneFrame.tsx',
+        PhoneFrame: './src/phone-frame.tsx',
       },
       apiParseTool: 'react-docgen-typescript',
     }),

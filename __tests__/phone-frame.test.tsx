@@ -1,6 +1,6 @@
 import { expect, test } from '@rstest/core';
 import { render, screen } from '@testing-library/react';
-import { PhoneFrame } from '../src/PhoneFrame';
+import { PhoneFrame } from '../src/phone-frame';
 
 test('渲染 children 内容', () => {
   render(

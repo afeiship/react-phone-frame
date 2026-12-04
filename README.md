@@ -51,22 +51,22 @@ pnpm build      # 构建库到 dist/
 
 ```text
 ├── src/
-│   ├── PhoneFrame.tsx        组件本体 + props 定义
-│   ├── PhoneFrame.css        组件样式
+│   ├── phone-frame.tsx       组件本体 + props 定义
+│   ├── style.css             组件样式
 │   └── index.tsx                      对外出口
 ├── docs/
 │   ├── _meta.json                     侧边栏顺序
 │   ├── index.mdx                      首页
-│   └── PhoneFrame.mdx        组件文档
+│   └── phone-frame.mdx       组件文档
 ├── __tests__/
-│   └── PhoneFrame.test.tsx   用例
+│   └── phone-frame.test.tsx  用例
 ├── rslib.config.ts                    库构建
 └── rspress.config.ts                  文档站
 ```
 
 ## 约定
 
-- 单组件库：一个组件占 `src/PhoneFrame.tsx`，由 `src/index.tsx` 具名导出。
+- 单组件库：组件占 `src/phone-frame.tsx`，样式固定 `src/style.css`，由 `src/index.tsx` 具名导出。
 - props 的 JSDoc（中文说明 + `@default`）会被 `@rspress/plugin-api-docgen` 抽成文档里的 API 表格。
 - 类名前缀固定用包名 `react-phone-frame`，同时落到 `data-component` 上，方便测试和外部覆盖样式。
 

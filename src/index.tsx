@@ -1,2 +1,2 @@
-export { PhoneFrame } from './PhoneFrame';
-export type { PhoneFrameProps } from './PhoneFrame';
+export { PhoneFrame } from './phone-frame';
+export type { PhoneFrameProps } from './phone-frame';

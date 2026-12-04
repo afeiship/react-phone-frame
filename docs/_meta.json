@@ -1,1 +1,8 @@
-["index", "PhoneFrame"]
+[
+  "index",
+  {
+    "type": "file",
+    "name": "phone-frame",
+    "label": "PhoneFrame"
+  }
+]

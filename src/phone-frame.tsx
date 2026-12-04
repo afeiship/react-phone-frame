@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import './PhoneFrame.css';
+import './style.css';
 
 export interface PhoneFrameProps {
   /**
