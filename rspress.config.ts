@@ -19,6 +19,8 @@ export default defineConfig({
     ['link', { rel: 'icon', type: 'image/png', href: `${BASE}icon-192.png` }],
     ['link', { rel: 'apple-touch-icon', href: `${BASE}icon-192.png` }],
     ['meta', { name: 'theme-color', content: '#0b1020' }],
+    ['meta', { name: 'mobile-web-app-capable', content: 'yes' }],
+    // 老 iOS（<17.4）仍只认 apple- 前缀，保留一份
     ['meta', { name: 'apple-mobile-web-app-capable', content: 'yes' }],
     ['meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' }],
     ['meta', { name: 'apple-mobile-web-app-title', content: 'react-phone-frame' }],
