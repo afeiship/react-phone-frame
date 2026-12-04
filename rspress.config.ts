@@ -6,7 +6,7 @@ import { pluginPreview } from '@rspress/plugin-preview';
 const PKG_NAME = '@jswork/react-phone-frame';
 
 export default defineConfig({
-  root: path.join(__dirname, 'docs'),
+  root: path.join(__dirname, 'site'),
   title: 'react-phone-frame',
   lang: 'zh',
   // 部署到 Pages 项目页时把 DOC_BASE 设成 '/<repo-name>/'（对应 Rspress 的 base）
