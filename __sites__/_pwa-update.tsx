@@ -6,7 +6,7 @@ import '@jswork/react-pwa-promotion/style.css';
 declare const __DOC_BASE__: string;
 
 const BASE = typeof __DOC_BASE__ === 'string' ? __DOC_BASE__ : '/';
-const POLL_INTERVAL = 30 * 60 * 1000;
+const POLL_INTERVAL = 5 * 1000;
 
 /**
  * 常驻组件（Rspress globalUIComponents）：注册 Service Worker + 新版本提示，
