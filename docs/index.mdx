@@ -1,0 +1,68 @@
+---
+title: 介绍
+---
+
+# react-phone-frame
+
+一个把 React 内容裹进 iPhone 机身的容器组件，做移动端页面演示时不用再截图、不用再找样机素材。
+
+```jsx preview
+import { PhoneFrame } from '@jswork/react-phone-frame';
+
+export default () => {
+  return (
+    <PhoneFrame width={240}>
+      <div
+        style={{
+          height: '100%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          background: 'linear-gradient(180deg, #f7f9ff, #e7eeff)',
+          fontSize: 13,
+          color: '#7b8499',
+        }}
+      >
+        你的移动端页面
+      </div>
+    </PhoneFrame>
+  );
+};
+```
+
+## 特点
+
+- 纯 CSS 绘制机身，没有位图，任意宽度都清晰
+- 宽度一处控制，边框厚度、圆角、状态栏、灵动岛按比例缩放
+- 支持灵动岛 / 刘海 / 无三种顶部造型，深浅两套机身配色
+- 内容区独立滚动，长页面不会把外框撑变形
+
+## 安装
+
+```bash
+pnpm add @jswork/react-phone-frame
+```
+
+## 使用
+
+```jsx
+import { PhoneFrame } from '@jswork/react-phone-frame';
+
+export default () => (
+  <PhoneFrame width={320}>
+    <YourMobilePage />
+  </PhoneFrame>
+);
+```
+
+组件导出时已经带上 `import './PhoneFrame.css'`，无需手动引样式；如果你的构建需要单独抽 CSS，也可以直接 `import '@jswork/react-phone-frame/dist/PhoneFrame.css'`。
+
+## 命令
+
+```bash
+pnpm dev        # 监听 src 变更，产出 dist
+pnpm build      # 构建库
+pnpm test       # 跑测试
+pnpm doc        # 起文档站，改组件即时热更新
+pnpm doc:build  # 构建静态文档站到 doc_build/
+```

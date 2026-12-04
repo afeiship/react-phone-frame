@@ -1,0 +1,16 @@
+# Dependencies
+node_modules
+
+# Build output
+dist/
+doc_build/
+
+# Local
+.DS_Store
+*.local
+*.log*
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea

@@ -1,0 +1,194 @@
+# PhoneFrame
+
+把移动端页面裹进一台 iPhone 机身的容器组件，用于在桌面端的文档、演示页里展示 H5 效果。
+
+外框全部由 CSS 绘制（没有用图片），所以任意宽度都清晰，也不会随缩放发虚。
+
+## 基础用法
+
+`children` 就是屏幕里的内容，高度按 393:852 自动换算，内容超出时屏幕内部滚动。
+
+```jsx preview
+import { PhoneFrame } from '@jswork/react-phone-frame';
+
+const block = {
+  padding: '14px',
+  borderRadius: 12,
+  background: '#f1f4fb',
+  fontSize: 12,
+  color: '#5b6478',
+};
+
+export default () => {
+  return (
+    <PhoneFrame>
+      <div style={{ padding: '4px 16px 20px' }}>
+        <div style={{ fontSize: 18, fontWeight: 700, margin: '8px 0 4px' }}>
+          今日跟读
+        </div>
+        <div style={{ fontSize: 12, color: '#8b93a7', marginBottom: 14 }}>
+          还有 5 次录音机会
+        </div>
+        <div
+          style={{
+            ...block,
+            height: 120,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          No image
+        </div>
+        <div
+          style={{
+            ...block,
+            marginTop: 12,
+            background: '#fff',
+            border: '1px solid #edf0f6',
+          }}
+        >
+          点击下方按钮开始跟读
+        </div>
+        <div
+          style={{
+            marginTop: 18,
+            height: 44,
+            borderRadius: 22,
+            background: '#2f6bff',
+            color: '#fff',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: 14,
+            fontWeight: 600,
+          }}
+        >
+          准备开始跟读
+        </div>
+      </div>
+    </PhoneFrame>
+  );
+};
+```
+
+## 宽度
+
+`width` 只控制机身宽度，其余尺寸（边框厚度、圆角、状态栏字号、灵动岛）都按比例跟着缩放。
+
+```jsx preview
+import { PhoneFrame } from '@jswork/react-phone-frame';
+
+const page = (label) => (
+  <div
+    style={{
+      height: '100%',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontSize: 13,
+      color: '#8b93a7',
+      background: 'linear-gradient(180deg, #f7f9ff, #eaf0ff)',
+    }}
+  >
+    {label}
+  </div>
+);
+
+export default () => {
+  return (
+    <div style={{ display: 'flex', gap: 16, alignItems: 'flex-end' }}>
+      <PhoneFrame width={150}>{page('150')}</PhoneFrame>
+      <PhoneFrame width={250}>{page('250')}</PhoneFrame>
+    </div>
+  );
+};
+```
+
+## 顶部造型
+
+`notch` 支持 `island`（灵动岛，默认）、`notch`（刘海）、`none`（干净屏幕，适合安卓风格）。
+
+```jsx preview
+import { PhoneFrame } from '@jswork/react-phone-frame';
+
+const page = (
+  <div
+    style={{
+      height: '100%',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      fontSize: 13,
+      color: '#8b93a7',
+      background: '#f5f7fb',
+    }}
+  >
+    notch
+  </div>
+);
+
+export default () => {
+  return (
+    <div style={{ display: 'flex', gap: 12 }}>
+      <PhoneFrame width={130} notch="island">
+        {page}
+      </PhoneFrame>
+      <PhoneFrame width={130} notch="notch">
+        {page}
+      </PhoneFrame>
+      <PhoneFrame width={130} notch="none">
+        {page}
+      </PhoneFrame>
+    </div>
+  );
+};
+```
+
+## 配色与状态栏
+
+`theme` 切换深色 / 浅色机身；`statusBar` 关掉状态栏；`time` 改状态栏时间。状态栏字色跟着页面内容走，深色内容配合 `statusBarColor="light"`。
+
+```jsx preview
+import { PhoneFrame } from '@jswork/react-phone-frame';
+
+const dark = (
+  <div
+    style={{
+      height: '100%',
+      padding: '0 12px',
+      background: 'linear-gradient(180deg, #1b2544, #0d1226)',
+    }}
+  >
+    <div
+      style={{
+        marginTop: 16,
+        height: 56,
+        borderRadius: 10,
+        background: 'rgb(255 255 255 / 0.12)',
+      }}
+    />
+  </div>
+);
+const light = <div style={{ height: '100%', background: '#f5f7fb' }} />;
+
+export default () => {
+  return (
+    <div style={{ display: 'flex', gap: 14 }}>
+      <PhoneFrame width={140} statusBarColor="light">
+        {dark}
+      </PhoneFrame>
+      <PhoneFrame width={140} theme="light" time="08:05">
+        {light}
+      </PhoneFrame>
+      <PhoneFrame width={140} statusBar={false}>
+        {dark}
+      </PhoneFrame>
+    </div>
+  );
+};
+```
+
+## API
+
+<API moduleName="PhoneFrame" />

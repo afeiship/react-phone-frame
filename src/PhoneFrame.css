@@ -1,0 +1,115 @@
+.react-phone-frame {
+  --rpf-width: 320px;
+  --rpf-bezel: calc(var(--rpf-width) * 0.026);
+  --rpf-radius: calc(var(--rpf-width) * 0.105);
+  --rpf-shell: #182033;
+  --rpf-shell-edge: #0d1424;
+  --rpf-ink: #1d2333;
+  --rpf-screen: #ffffff;
+
+  position: relative;
+  display: inline-block;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  box-sizing: border-box;
+  width: calc(var(--rpf-width) + var(--rpf-bezel) * 2);
+  padding: var(--rpf-bezel);
+  border-radius: var(--rpf-radius);
+  background: var(--rpf-shell);
+  box-shadow:
+    0 0 0 1px var(--rpf-shell-edge),
+    0 24px 48px -18px rgb(16 24 40 / 0.45),
+    0 8px 16px -8px rgb(16 24 40 / 0.3);
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+}
+
+.react-phone-frame[data-theme='light'] {
+  --rpf-shell: #e8ebf0;
+  --rpf-shell-edge: #d3d8e0;
+  box-shadow:
+    0 0 0 1px var(--rpf-shell-edge),
+    0 20px 40px -20px rgb(16 24 40 / 0.25);
+}
+
+.react-phone-frame[data-statusbar-color='light'] {
+  --rpf-ink: #ffffff;
+}
+
+.react-phone-frame__screen {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: var(--rpf-width);
+  aspect-ratio: 393 / 852;
+  overflow: hidden;
+  border-radius: calc(var(--rpf-radius) - var(--rpf-bezel));
+  background: var(--rpf-screen);
+  color: #1d2333;
+}
+
+.react-phone-frame__statusbar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--rpf-width) * 0.036) calc(var(--rpf-width) * 0.075) 0;
+  height: calc(var(--rpf-width) * 0.115);
+  box-sizing: border-box;
+  font-size: calc(var(--rpf-width) * 0.045);
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  color: var(--rpf-ink);
+  pointer-events: none;
+}
+
+.react-phone-frame__time {
+  font-variant-numeric: tabular-nums;
+}
+
+.react-phone-frame__icons {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--rpf-width) * 0.018);
+}
+
+.react-phone-frame__icons svg {
+  height: calc(var(--rpf-width) * 0.033);
+  width: auto;
+}
+
+.react-phone-frame__notch {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--rpf-width) * 0.032);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--rpf-width) * 0.3);
+  height: calc(var(--rpf-width) * 0.088);
+  border-radius: 999px;
+  background: #0b1020;
+}
+
+.react-phone-frame[data-notch='notch'] .react-phone-frame__notch {
+  top: 0;
+  width: calc(var(--rpf-width) * 0.52);
+  height: calc(var(--rpf-width) * 0.072);
+  border-radius: 0 0 calc(var(--rpf-width) * 0.055) calc(var(--rpf-width) * 0.055);
+}
+
+.react-phone-frame__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.react-phone-frame__body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
