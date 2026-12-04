@@ -28,6 +28,7 @@ export default function PwaUpdate() {
       scope={BASE}
       pollInterval={POLL_INTERVAL}
       theme="weiyun"
+      lang='zh-CN'
       position="bottom-right"
     />
   );
