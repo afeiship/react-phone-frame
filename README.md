@@ -57,7 +57,7 @@ pnpm build      # 构建库到 dist/
 │   ├── phone-frame.tsx       组件本体 + props 定义
 │   ├── style.css             组件样式
 │   └── index.tsx                      对外出口
-├── site/                              文档站（Rspress root）
+├── __sites__/                         文档站（Rspress root）
 │   ├── _meta.json                     侧边栏顺序
 │   ├── index.mdx                      首页
 │   └── phone-frame.mdx       组件文档
@@ -70,7 +70,7 @@ pnpm build      # 构建库到 dist/
 
 ## 约定
 
-- 文档站源码在 `site/`，`docs/` 留给 AI 生成的需求/方案 markdown，两者互不干扰。
+- 文档站源码在 `__sites__/`，`docs/` 留给 AI 生成的需求/方案 markdown，两者互不干扰。
 - 单组件库：组件占 `src/phone-frame.tsx`，样式固定 `src/style.css`，由 `src/index.tsx` 具名导出。
 - props 的 JSDoc（中文说明 + `@default`）会被 `@rspress/plugin-api-docgen` 抽成文档里的 API 表格。
 - 类名前缀固定用包名 `react-phone-frame`，同时落到 `data-component` 上，方便测试和外部覆盖样式。
