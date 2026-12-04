@@ -1,6 +1,6 @@
 {
   "name": "@jswork/react-phone-frame",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "description": "Render React content inside an iPhone-style frame for demos.",
   "homepage": "https://afeiship.github.io/react-phone-frame/",
   "license": "MIT",
