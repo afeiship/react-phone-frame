@@ -9,8 +9,8 @@ export default defineConfig({
   root: path.join(__dirname, 'docs'),
   title: 'react-phone-frame',
   lang: 'zh',
-  // 部署到 Pages 项目页时把 DOC_BASE 设成 '/<repo-name>/'
-  siteBase: process.env.DOC_BASE || '/',
+  // 部署到 Pages 项目页时把 DOC_BASE 设成 '/<repo-name>/'（对应 Rspress 的 base）
+  base: process.env.DOC_BASE || '/',
   builderConfig: {
     resolve: {
       alias: {
