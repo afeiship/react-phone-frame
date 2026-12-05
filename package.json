@@ -26,13 +26,13 @@
     "test:watch": "rstest --watch",
     "typecheck": "tsc --noEmit",
     "doc": "rspress dev",
-    "doc:build": "rspress build && node scripts/stamp.mjs",
+    "doc:build": "rspress build \u0026\u0026 node scripts/stamp.mjs",
     "doc:preview": "rspress preview",
     "release": "release-it"
   },
   "peerDependencies": {
-    "react": ">=18.0.0",
-    "react-dom": ">=18.0.0"
+    "react": "\u003e=18.0.0",
+    "react-dom": "\u003e=18.0.0"
   },
   "devDependencies": {
     "@jswork/build-stamp": "1.0.1",
@@ -57,11 +57,18 @@
   },
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": "\u003e=20"
   },
   "packageManager": "pnpm@10.22.0",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
-  }
+  },
+  "keywords": [
+    "react",
+    "phone-frame",
+    "demo",
+    "rspress",
+    "iphone"
+  ]
 }
