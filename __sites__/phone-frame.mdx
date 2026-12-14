@@ -163,7 +163,7 @@ export default () => {
 
 ## 胶囊形态
 
-`variant="capsule"` 去掉状态栏和灵动岛，只保留深色描边与内容区，适合展示播放条、通知条这类横向卡片。此时 `statusBar`、`notch`、`time` 不生效；默认高度由 `children` 撑开，传入 `height` 可固定屏幕高度。
+`variant="capsule"` 去掉状态栏和灵动岛，只保留深色描边、圆角内容区，适合展示卡片式的页面预览。此时 `statusBar`、`notch`、`time` 不生效；默认高度由 `children` 撑开，传入 `height` 可固定屏幕高度。
 
 ```jsx preview
 import { PhoneFrame } from '@jswork/react-phone-frame';
@@ -171,33 +171,45 @@ import { PhoneFrame } from '@jswork/react-phone-frame';
 export default () => {
   return (
     <PhoneFrame variant="capsule" width={360} height={400}>
-      <div className="mx-auto flex h-full w-[240px] flex-col justify-center gap-3">
-        <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-          <span className="text-[12px] font-semibold text-slate-800">消息中心</span>
-          <span className="text-[10px] text-slate-400">全部已读</span>
+      <div className="px-4 pb-4">
+        <h3 className="pb-2 pt-1 text-[14px] font-semibold text-slate-800">消息中心</h3>
+
+        <div className="flex gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] leading-4 text-amber-700">
+          <span aria-hidden="true">📢</span>
+          <span>已补充母语外教配音听音辨题，老师布置作业时可直接勾选下发。</span>
         </div>
-        {[
-          { icon: '🔔', bg: 'bg-blue-50', title: '同步练习新增听力原声题包', desc: '资源上新 · 刚刚更新', action: '查看' },
-          { icon: '📢', bg: 'bg-amber-50', title: '直播课《期中冲刺》今晚开讲', desc: '课程提醒 · 19:30', action: '去看看' },
-          { icon: '📄', bg: 'bg-emerald-50', title: '作业批改已完成，成绩已同步', desc: '学习报告 · 今天', action: '查看' },
-          { icon: '💬', bg: 'bg-violet-50', title: '老师回复了你的课后提问', desc: '互动消息 · 2 分钟前', action: '回复' },
-        ].map((item) => (
-          <div key={item.title} className="flex items-center gap-2">
-            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-sm ${item.bg}`}>
-              {item.icon}
+
+        <div className="mt-2.5 rounded-xl border border-slate-200 bg-white p-2.5">
+          <div className="flex gap-2.5">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-50 text-base text-blue-500">
+              🔔
             </span>
-            <div className="min-w-0 flex-1">
-              <div className="truncate text-[11px] font-medium text-slate-800">{item.title}</div>
-              <div className="truncate text-[10px] text-slate-400">{item.desc}</div>
+            <div className="min-w-0">
+              <div className="text-[12px] font-semibold leading-4 text-slate-800">
+                《Wonder Way 1》同步练习新增听力原声题包（副本）
+              </div>
+              <div className="mt-1 text-[10px] text-slate-400">资源上新 · 长期有效</div>
+              <button type="button" className="mt-1.5 text-[12px] font-semibold text-blue-600">
+                前往查看
+              </button>
             </div>
-            <button
-              type="button"
-              className="shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[10px] font-medium text-slate-600"
-            >
-              {item.action}
-            </button>
           </div>
-        ))}
+        </div>
+
+        <div className="mt-2.5 rounded-xl bg-blue-600 p-2.5 text-white">
+          <div className="flex h-10 items-center justify-center rounded-lg bg-blue-500/70 text-[11px] text-white/90">
+            Banner 图片
+          </div>
+          <div className="mt-2 truncate text-[12px] font-semibold">
+            《Wonder Way 1》同步练习新增听...
+          </div>
+          <div className="mt-0.5 text-[10px] text-blue-100">登录 banner 位 · 点击进入详情</div>
+        </div>
+
+        <div className="mt-2.5 flex items-center justify-between text-[10px] text-slate-400">
+          <span>共 3 条消息</span>
+          <span>全部已读</span>
+        </div>
       </div>
     </PhoneFrame>
   );
