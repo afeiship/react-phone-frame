@@ -19,6 +19,7 @@ import '@jswork/react-phone-frame/style.css';
 | --- | --- | --- | --- |
 | `children` | `ReactNode` | — | 屏幕里的内容 |
 | `width` | `number` | `320` | 机身宽度，其余尺寸按比例缩放 |
+| `height` | `number` | 自动 | 屏幕高度；不传时 phone 按宽高比换算、capsule 由内容撑开 |
 | `theme` | `'dark' \| 'light'` | `'dark'` | 机身配色 |
 | `statusBar` | `boolean` | `true` | 顶部状态栏 |
 | `time` | `string` | `'9:41'` | 状态栏时间 |

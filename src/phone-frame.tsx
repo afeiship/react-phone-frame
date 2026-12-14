@@ -11,6 +11,11 @@ export interface PhoneFrameProps {
    */
   width?: number;
   /**
+   * 屏幕高度（px），不传时 phone 按 393:852 换算、capsule 由 children 撑开
+   * @default 自动
+   */
+  height?: number;
+  /**
    * 机身配色
    * @default 'dark'
    */
@@ -94,6 +99,7 @@ const StatusIcons = () => (
 export const PhoneFrame = ({
   children,
   width = 320,
+  height,
   theme = 'dark',
   statusBar = true,
   time = '9:41',
@@ -102,7 +108,10 @@ export const PhoneFrame = ({
   variant = 'phone',
   className,
 }: PhoneFrameProps) => {
-  const style = { '--rpf-width': `${width}px` } as CSSProperties;
+  const style = {
+    '--rpf-width': `${width}px`,
+    ...(height != null ? { '--rpf-height': `${height}px` } : {}),
+  } as CSSProperties;
   const isCapsule = variant === 'capsule';
 
   return (

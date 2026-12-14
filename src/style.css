@@ -43,6 +43,7 @@
   flex-direction: column;
   box-sizing: border-box;
   width: var(--rpf-width);
+  height: var(--rpf-height, auto);
   aspect-ratio: 393 / 852;
   overflow: hidden;
   border-radius: calc(var(--rpf-radius) - var(--rpf-bezel));

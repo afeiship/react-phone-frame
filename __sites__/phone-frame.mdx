@@ -163,53 +163,41 @@ export default () => {
 
 ## 胶囊形态
 
-`variant="capsule"` 去掉状态栏和灵动岛，只保留深色描边与内容区，适合展示播放条、通知条这类横向卡片。此时 `statusBar`、`notch`、`time` 不生效，内容区高度由 `children` 撑开。
+`variant="capsule"` 去掉状态栏和灵动岛，只保留深色描边与内容区，适合展示播放条、通知条这类横向卡片。此时 `statusBar`、`notch`、`time` 不生效；默认高度由 `children` 撑开，传入 `height` 可固定屏幕高度。
 
 ```jsx preview
 import { PhoneFrame } from '@jswork/react-phone-frame';
 
 export default () => {
   return (
-    <PhoneFrame variant="capsule" width={360}>
-      <div className="flex flex-col gap-3">
-        <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-lg text-blue-500">
-            🔔
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="truncate text-[13px] font-semibold text-slate-800">
-              《Wonder Way 1》同步练习新增听力原声题包
-            </div>
-            <div className="mt-0.5 truncate text-[11px] text-slate-400">
-              资源上新 · 长期有效 · 刚刚更新
-            </div>
-          </div>
-          <button
-            type="button"
-            className="shrink-0 rounded-full bg-blue-600 px-3 py-1.5 text-[11px] font-medium text-white"
-          >
-            前往查看
-          </button>
+    <PhoneFrame variant="capsule" width={360} height={400}>
+      <div className="mx-auto flex h-full w-[240px] flex-col justify-center gap-3">
+        <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+          <span className="text-[12px] font-semibold text-slate-800">消息中心</span>
+          <span className="text-[10px] text-slate-400">全部已读</span>
         </div>
-        <div className="flex items-center gap-3 border-t border-slate-100 pt-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-lg text-amber-500">
-            📢
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="truncate text-[13px] font-semibold text-slate-800">
-              直播课《期中冲刺》今晚 19:30 开讲
+        {[
+          { icon: '🔔', bg: 'bg-blue-50', title: '同步练习新增听力原声题包', desc: '资源上新 · 刚刚更新', action: '查看' },
+          { icon: '📢', bg: 'bg-amber-50', title: '直播课《期中冲刺》今晚开讲', desc: '课程提醒 · 19:30', action: '去看看' },
+          { icon: '📄', bg: 'bg-emerald-50', title: '作业批改已完成，成绩已同步', desc: '学习报告 · 今天', action: '查看' },
+          { icon: '💬', bg: 'bg-violet-50', title: '老师回复了你的课后提问', desc: '互动消息 · 2 分钟前', action: '回复' },
+        ].map((item) => (
+          <div key={item.title} className="flex items-center gap-2">
+            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-sm ${item.bg}`}>
+              {item.icon}
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="truncate text-[11px] font-medium text-slate-800">{item.title}</div>
+              <div className="truncate text-[10px] text-slate-400">{item.desc}</div>
             </div>
-            <div className="mt-0.5 truncate text-[11px] text-slate-400">
-              课程提醒 · 开课前 10 分钟提醒你
-            </div>
+            <button
+              type="button"
+              className="shrink-0 rounded-full bg-slate-100 px-2 py-1 text-[10px] font-medium text-slate-600"
+            >
+              {item.action}
+            </button>
           </div>
-          <button
-            type="button"
-            className="shrink-0 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-medium text-slate-600"
-          >
-            去看看
-          </button>
-        </div>
+        ))}
       </div>
     </PhoneFrame>
   );

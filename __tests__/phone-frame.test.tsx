@@ -24,6 +24,15 @@ test('width 会写成 CSS 变量', () => {
   expect(el.style.getPropertyValue('--rpf-width')).toBe('375px');
 });
 
+test('height 会写成 CSS 变量，未传时不写入', () => {
+  const { container, rerender } = render(<PhoneFrame variant="capsule" />);
+  const el = container.firstElementChild as HTMLElement;
+  expect(el.style.getPropertyValue('--rpf-height')).toBe('');
+
+  rerender(<PhoneFrame variant="capsule" height={400} />);
+  expect(el.style.getPropertyValue('--rpf-height')).toBe('400px');
+});
+
 test('statusBar 默认显示 9:41，可关闭', () => {
   const { rerender, container } = render(<PhoneFrame />);
   expect(screen.getByText('9:41')).toBeInTheDocument();
