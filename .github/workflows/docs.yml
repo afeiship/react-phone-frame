@@ -29,7 +29,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm doc:build
+      - run: pnpm docs:build
         env:
           # 部署到项目页 https://<user>.github.io/<repo>/ 时必须带仓库名前缀
           DOC_BASE: /react-phone-frame/
