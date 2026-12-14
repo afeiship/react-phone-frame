@@ -31,6 +31,10 @@ export default defineConfig({
   // 组件不自带样式副作用，文档站自己把样式挂进来
   globalStyles: path.join(__dirname, 'tailwind.css'),
   builderConfig: {
+    // 避开常见的 3000/5173，文档站本地固定用 4321
+    server: {
+      port: 4321,
+    },
     plugins: [pluginTailwindcss()],
     // 客户端代码拿不到 process.env，用 define 把 base 注进去
     source: {
