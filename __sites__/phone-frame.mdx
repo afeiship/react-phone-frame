@@ -4,6 +4,8 @@
 
 外框全部由 CSS 绘制（没有用图片），所以任意宽度都清晰，也不会随缩放发虚。
 
+文档示例使用 Tailwind CSS 编写，重点看 `PhoneFrame` 的用法即可，内部布局 class 可以直接复用。
+
 ## 基础用法
 
 `children` 就是屏幕里的内容，高度按 393:852 自动换算，内容超出时屏幕内部滚动。
@@ -11,63 +13,66 @@
 ```jsx preview
 import { PhoneFrame } from '@jswork/react-phone-frame';
 
-const block = {
-  padding: '14px',
-  borderRadius: 12,
-  background: '#f1f4fb',
-  fontSize: 12,
-  color: '#5b6478',
-};
-
 export default () => {
   return (
-    <PhoneFrame>
-      <div style={{ padding: '4px 16px 20px' }}>
-        <div style={{ fontSize: 18, fontWeight: 700, margin: '8px 0 4px' }}>
-          今日跟读
-        </div>
-        <div style={{ fontSize: 12, color: '#8b93a7', marginBottom: 14 }}>
-          还有 5 次录音机会
-        </div>
-        <div
-          style={{
-            ...block,
-            height: 120,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          No image
-        </div>
-        <div
-          style={{
-            ...block,
-            marginTop: 12,
-            background: '#fff',
-            border: '1px solid #edf0f6',
-          }}
-        >
-          点击下方按钮开始跟读
-        </div>
-        <div
-          style={{
-            marginTop: 18,
-            height: 44,
-            borderRadius: 22,
-            background: '#2f6bff',
-            color: '#fff',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 14,
-            fontWeight: 600,
-          }}
-        >
-          准备开始跟读
-        </div>
+    <div className="inline-block rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
+      <div className="mb-3 flex items-center justify-between">
+        <span className="text-sm font-semibold text-slate-800">老师端预览</span>
+        <span className="flex items-center gap-2 text-xs text-slate-400">
+          <span className="relative inline-flex h-4 w-7 rounded-full bg-slate-300">
+            <span className="absolute left-0.5 top-0.5 h-3 w-3 rounded-full bg-white shadow-sm" />
+          </span>
+          草稿
+        </span>
       </div>
-    </PhoneFrame>
+
+      <PhoneFrame>
+        <div className="px-4 pb-5">
+          <h3 className="pb-3 pt-1 text-[15px] font-semibold text-slate-800">消息中心</h3>
+
+          <div className="flex gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 text-[12px] leading-5 text-amber-700">
+            <span aria-hidden="true">📢</span>
+            <span>已补充母语外教配音听音辨题，老师布置作业时可直接勾选下发。</span>
+          </div>
+
+          <div className="mt-3 rounded-xl border border-slate-200 bg-white p-3">
+            <div className="flex gap-3">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-lg text-blue-500">
+                🔔
+              </span>
+              <div className="min-w-0">
+                <div className="text-[13px] font-semibold leading-5 text-slate-800">
+                  《Wonder Way 1》同步练习新增听力原声题包（副本）
+                </div>
+                <div className="mt-1 text-[11px] text-slate-400">资源上新 · 长期有效</div>
+                <button type="button" className="mt-2 text-[13px] font-semibold text-blue-600">
+                  前往查看
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-3 rounded-xl bg-blue-600 p-3 text-white">
+            <div className="flex h-14 items-center justify-center rounded-lg bg-blue-500/70 text-[13px] text-white/90">
+              Banner 图片
+            </div>
+            <div className="mt-3 truncate text-[13px] font-semibold">
+              《Wonder Way 1》同步练习新增听...
+            </div>
+            <div className="mt-1 text-[11px] text-blue-100">登录 banner 位 · 点击进入详情</div>
+          </div>
+
+          <div className="mt-4 flex items-center justify-between text-[11px] text-slate-400">
+            <span>共 3 条消息</span>
+            <span>全部已读</span>
+          </div>
+        </div>
+      </PhoneFrame>
+
+      <p className="mt-3 text-xs text-slate-400">
+        预览仅展示文案与渠道，学生小程序渠道暂未开放。
+      </p>
+    </div>
   );
 };
 ```
@@ -80,24 +85,14 @@ export default () => {
 import { PhoneFrame } from '@jswork/react-phone-frame';
 
 const page = (label) => (
-  <div
-    style={{
-      height: '100%',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontSize: 13,
-      color: '#8b93a7',
-      background: 'linear-gradient(180deg, #f7f9ff, #eaf0ff)',
-    }}
-  >
+  <div className="flex h-full items-center justify-center bg-gradient-to-b from-slate-50 to-blue-100 text-[13px] text-slate-400">
     {label}
   </div>
 );
 
 export default () => {
   return (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'flex-end' }}>
+    <div className="flex items-end gap-4">
       <PhoneFrame width={150}>{page('150')}</PhoneFrame>
       <PhoneFrame width={250}>{page('250')}</PhoneFrame>
     </div>
@@ -113,24 +108,14 @@ export default () => {
 import { PhoneFrame } from '@jswork/react-phone-frame';
 
 const page = (
-  <div
-    style={{
-      height: '100%',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      fontSize: 13,
-      color: '#8b93a7',
-      background: '#f5f7fb',
-    }}
-  >
+  <div className="flex h-full items-center justify-center bg-slate-100 text-[13px] text-slate-400">
     notch
   </div>
 );
 
 export default () => {
   return (
-    <div style={{ display: 'flex', gap: 12 }}>
+    <div className="flex gap-3">
       <PhoneFrame width={130} notch="island">
         {page}
       </PhoneFrame>
@@ -153,28 +138,15 @@ export default () => {
 import { PhoneFrame } from '@jswork/react-phone-frame';
 
 const dark = (
-  <div
-    style={{
-      height: '100%',
-      padding: '0 12px',
-      background: 'linear-gradient(180deg, #1b2544, #0d1226)',
-    }}
-  >
-    <div
-      style={{
-        marginTop: 16,
-        height: 56,
-        borderRadius: 10,
-        background: 'rgb(255 255 255 / 0.12)',
-      }}
-    />
+  <div className="h-full bg-gradient-to-b from-[#1b2544] to-[#0d1226] px-3">
+    <div className="mt-4 h-14 rounded-lg bg-white/10" />
   </div>
 );
-const light = <div style={{ height: '100%', background: '#f5f7fb' }} />;
+const light = <div className="h-full bg-slate-100" />;
 
 export default () => {
   return (
-    <div style={{ display: 'flex', gap: 14 }}>
+    <div className="flex gap-3">
       <PhoneFrame width={140} statusBarColor="light">
         {dark}
       </PhoneFrame>
@@ -199,48 +171,21 @@ import { PhoneFrame } from '@jswork/react-phone-frame';
 export default () => {
   return (
     <PhoneFrame variant="capsule" width={360}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-        <div
-          style={{
-            flex: '0 0 auto',
-            width: 40,
-            height: 40,
-            borderRadius: 12,
-            background: 'linear-gradient(135deg, #8aa4ff, #2f6bff)',
-            color: '#fff',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontSize: 18,
-          }}
-        >
-          ♪
-        </div>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
-            <strong style={{ fontSize: 13, color: '#1d2333' }}>城市晚风</strong>
-            <span style={{ fontSize: 11, color: '#9aa3b5' }}>02:18</span>
+      <div className="flex items-center gap-3">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-lg text-blue-500">
+          🔔
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-[13px] font-semibold text-slate-800">
+            《Wonder Way 1》同步练习新增听力原声题包
           </div>
-          <div style={{ marginTop: 2, fontSize: 11, color: '#8b93a7' }}>林间电台 · 每日推荐</div>
-          <div style={{ marginTop: 8, height: 4, borderRadius: 2, background: '#edf0f6', overflow: 'hidden' }}>
-            <div style={{ width: '46%', height: '100%', background: '#2f6bff' }} />
-          </div>
+          <div className="mt-0.5 text-[11px] text-slate-400">资源上新 · 长期有效</div>
         </div>
         <button
           type="button"
-          style={{
-            flex: '0 0 auto',
-            width: 34,
-            height: 34,
-            borderRadius: '50%',
-            border: 0,
-            background: '#2f6bff',
-            color: '#fff',
-            fontSize: 12,
-            cursor: 'pointer',
-          }}
+          className="shrink-0 rounded-full bg-blue-600 px-3 py-1.5 text-[11px] font-medium text-white"
         >
-          ▶
+          前往查看
         </button>
       </div>
     </PhoneFrame>

@@ -1,4 +1,5 @@
 import * as path from 'node:path';
+import { pluginTailwindcss } from '@rsbuild/plugin-tailwindcss';
 import { defineConfig } from '@rspress/core';
 import { pluginApiDocgen } from '@rspress/plugin-api-docgen';
 import { pluginPreview } from '@rspress/plugin-preview';
@@ -28,8 +29,9 @@ export default defineConfig({
   // 常驻组件：注册 SW + 挂新版本提示
   globalUIComponents: [path.join(__dirname, '__sites__/_pwa-update.tsx')],
   // 组件不自带样式副作用，文档站自己把样式挂进来
-  globalStyles: path.join(__dirname, 'src/style.css'),
+  globalStyles: path.join(__dirname, 'tailwind.css'),
   builderConfig: {
+    plugins: [pluginTailwindcss()],
     // 客户端代码拿不到 process.env，用 define 把 base 注进去
     source: {
       define: {
