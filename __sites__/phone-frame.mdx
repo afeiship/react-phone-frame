@@ -191,7 +191,7 @@ export default () => {
 
 ## 胶囊形态
 
-`variant="capsule"` 去掉状态栏和灵动岛，只保留深色描边与内容区，适合展示单行或短内容的胶囊预览。此时 `statusBar`、`notch`、`time` 不生效。
+`variant="capsule"` 去掉状态栏和灵动岛，只保留深色描边与内容区，适合展示播放条、通知条这类横向卡片。此时 `statusBar`、`notch`、`time` 不生效，内容区高度由 `children` 撑开。
 
 ```jsx preview
 import { PhoneFrame } from '@jswork/react-phone-frame';
@@ -199,16 +199,49 @@ import { PhoneFrame } from '@jswork/react-phone-frame';
 export default () => {
   return (
     <PhoneFrame variant="capsule" width={360}>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          fontSize: 13,
-          color: '#8b93a7',
-        }}
-      >
-        <span>预览仅展示文案长度</span>
-        <span>当小程序渠道新去开放</span>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div
+          style={{
+            flex: '0 0 auto',
+            width: 40,
+            height: 40,
+            borderRadius: 12,
+            background: 'linear-gradient(135deg, #8aa4ff, #2f6bff)',
+            color: '#fff',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            fontSize: 18,
+          }}
+        >
+          ♪
+        </div>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 8 }}>
+            <strong style={{ fontSize: 13, color: '#1d2333' }}>城市晚风</strong>
+            <span style={{ fontSize: 11, color: '#9aa3b5' }}>02:18</span>
+          </div>
+          <div style={{ marginTop: 2, fontSize: 11, color: '#8b93a7' }}>林间电台 · 每日推荐</div>
+          <div style={{ marginTop: 8, height: 4, borderRadius: 2, background: '#edf0f6', overflow: 'hidden' }}>
+            <div style={{ width: '46%', height: '100%', background: '#2f6bff' }} />
+          </div>
+        </div>
+        <button
+          type="button"
+          style={{
+            flex: '0 0 auto',
+            width: 34,
+            height: 34,
+            borderRadius: '50%',
+            border: 0,
+            background: '#2f6bff',
+            color: '#fff',
+            fontSize: 12,
+            cursor: 'pointer',
+          }}
+        >
+          ▶
+        </button>
       </div>
     </PhoneFrame>
   );
