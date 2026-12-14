@@ -68,3 +68,23 @@ test('className 会附加到根节点', () => {
   const { container } = render(<PhoneFrame className="my-demo" />);
   expect(container.firstElementChild).toHaveClass('my-demo');
 });
+
+test('variant 默认为 phone，可切换到 capsule', () => {
+  const { container, rerender } = render(<PhoneFrame />);
+  expect(container.firstElementChild).toHaveAttribute('data-variant', 'phone');
+
+  rerender(<PhoneFrame variant="capsule" />);
+  expect(container.firstElementChild).toHaveAttribute('data-variant', 'capsule');
+});
+
+test('capsule 不渲染状态栏与灵动岛，但仍渲染 children', () => {
+  const { container } = render(
+    <PhoneFrame variant="capsule">
+      <p>胶囊内容</p>
+    </PhoneFrame>,
+  );
+  expect(screen.getByText('胶囊内容')).toBeInTheDocument();
+  expect(screen.queryByText('9:41')).toBeNull();
+  expect(container.querySelector('.react-phone-frame__statusbar')).toBeNull();
+  expect(container.querySelector('.react-phone-frame__notch')).toBeNull();
+});

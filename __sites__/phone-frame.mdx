@@ -189,6 +189,32 @@ export default () => {
 };
 ```
 
+## 胶囊形态
+
+`variant="capsule"` 去掉状态栏和灵动岛，只保留深色描边与内容区，适合展示单行或短内容的胶囊预览。此时 `statusBar`、`notch`、`time` 不生效。
+
+```jsx preview
+import { PhoneFrame } from '@jswork/react-phone-frame';
+
+export default () => {
+  return (
+    <PhoneFrame variant="capsule" width={360}>
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          fontSize: 13,
+          color: '#8b93a7',
+        }}
+      >
+        <span>预览仅展示文案长度</span>
+        <span>当小程序渠道新去开放</span>
+      </div>
+    </PhoneFrame>
+  );
+};
+```
+
 ## API
 
 <API moduleName="PhoneFrame" />

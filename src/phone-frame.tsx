@@ -36,6 +36,11 @@ export interface PhoneFrameProps {
    */
   notch?: 'island' | 'notch' | 'none';
   /**
+   * 外形变体：phone 为 iPhone 机身，capsule 为无状态栏与灵动岛的胶囊容器
+   * @default 'phone'
+   */
+  variant?: 'phone' | 'capsule';
+  /**
    * 附加类名
    */
   className?: string;
@@ -94,27 +99,32 @@ export const PhoneFrame = ({
   time = '9:41',
   statusBarColor = 'dark',
   notch = 'island',
+  variant = 'phone',
   className,
 }: PhoneFrameProps) => {
   const style = { '--rpf-width': `${width}px` } as CSSProperties;
+  const isCapsule = variant === 'capsule';
 
   return (
     <div
       data-component={CLASS_NAME}
       data-theme={theme}
+      data-variant={variant}
       data-notch={notch}
       data-statusbar-color={statusBarColor}
       className={[CLASS_NAME, className].filter(Boolean).join(' ')}
       style={style}
     >
       <div className={`${CLASS_NAME}__screen`}>
-        {statusBar ? (
+        {!isCapsule && statusBar ? (
           <div className={`${CLASS_NAME}__statusbar`}>
             <span className={`${CLASS_NAME}__time`}>{time}</span>
             <StatusIcons />
           </div>
         ) : null}
-        {notch !== 'none' ? <span className={`${CLASS_NAME}__notch`} /> : null}
+        {!isCapsule && notch !== 'none' ? (
+          <span className={`${CLASS_NAME}__notch`} />
+        ) : null}
         <div className={`${CLASS_NAME}__body`}>{children}</div>
       </div>
     </div>
