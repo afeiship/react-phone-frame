@@ -7,7 +7,7 @@
 - `pnpm run test` — Rstest + Testing Library
 - `pnpm run typecheck` — `tsc --noEmit`
 - `pnpm run doc` — Rspress 文档站开发服务器
-- `pnpm run doc:build` — 构建静态文档站到 `doc_build/`
+- `pnpm run docs:build` — 构建静态文档站到 `doc_build/`
 - `pnpm run release` — release-it 发版（全局安装，配置在 `.release-it.json`）
 
 ## 约定

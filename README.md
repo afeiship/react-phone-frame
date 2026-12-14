@@ -47,7 +47,7 @@ pnpm build      # 构建库到 dist/
 | `pnpm test` / `pnpm test:watch` | Rstest + Testing Library |
 | `pnpm typecheck` | `tsc --noEmit` |
 | `pnpm doc` | Rspress 开发服务器 |
-| `pnpm doc:build` | 构建静态文档站到 `doc_build/` |
+| `pnpm docs:build` | 构建静态文档站到 `doc_build/` |
 | `pnpm doc:preview` | 本地预览构建产物 |
 | `pnpm release` | release-it 发版（打 tag + GitHub Release） |
 
@@ -106,7 +106,7 @@ pnpm release -- --ci  # CI / 非交互
 
 ## 部署文档站
 
-`pnpm doc:build` 产出的 `doc_build/` 是纯静态站点，丢到任意静态托管即可。
+`pnpm docs:build` 产出的 `doc_build/` 是纯静态站点，丢到任意静态托管即可。
 
 仓库自带 `.github/workflows/docs.yml`，`main` 分支 push 后自动构建并发布到 GitHub Pages（首次需要在仓库 Settings → Pages 里把 Source 选成 GitHub Actions）。
 
