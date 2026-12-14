@@ -171,22 +171,45 @@ import { PhoneFrame } from '@jswork/react-phone-frame';
 export default () => {
   return (
     <PhoneFrame variant="capsule" width={360}>
-      <div className="flex items-center gap-3">
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-lg text-blue-500">
-          🔔
-        </span>
-        <div className="min-w-0 flex-1">
-          <div className="truncate text-[13px] font-semibold text-slate-800">
-            《Wonder Way 1》同步练习新增听力原声题包
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center gap-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-lg text-blue-500">
+            🔔
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-[13px] font-semibold text-slate-800">
+              《Wonder Way 1》同步练习新增听力原声题包
+            </div>
+            <div className="mt-0.5 truncate text-[11px] text-slate-400">
+              资源上新 · 长期有效 · 刚刚更新
+            </div>
           </div>
-          <div className="mt-0.5 text-[11px] text-slate-400">资源上新 · 长期有效</div>
+          <button
+            type="button"
+            className="shrink-0 rounded-full bg-blue-600 px-3 py-1.5 text-[11px] font-medium text-white"
+          >
+            前往查看
+          </button>
         </div>
-        <button
-          type="button"
-          className="shrink-0 rounded-full bg-blue-600 px-3 py-1.5 text-[11px] font-medium text-white"
-        >
-          前往查看
-        </button>
+        <div className="flex items-center gap-3 border-t border-slate-100 pt-3">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-lg text-amber-500">
+            📢
+          </span>
+          <div className="min-w-0 flex-1">
+            <div className="truncate text-[13px] font-semibold text-slate-800">
+              直播课《期中冲刺》今晚 19:30 开讲
+            </div>
+            <div className="mt-0.5 truncate text-[11px] text-slate-400">
+              课程提醒 · 开课前 10 分钟提醒你
+            </div>
+          </div>
+          <button
+            type="button"
+            className="shrink-0 rounded-full bg-slate-100 px-3 py-1.5 text-[11px] font-medium text-slate-600"
+          >
+            去看看
+          </button>
+        </div>
       </div>
     </PhoneFrame>
   );
