@@ -15,6 +15,6 @@
     "release": true,
     "releaseName": "v${version}",
     "skipChecks": true,
-    "releaseNotes": "git log --no-merges --pretty=format:\"* %s %h\" ${latestTag}...main"
+    "releaseNotes": "git log --no-merges --pretty=format:\"* %s %h\" ${latestTag ? latestTag + '...main' : 'HEAD'}"
   }
 }
