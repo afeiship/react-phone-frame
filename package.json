@@ -21,7 +21,7 @@
   ],
   "scripts": {
     "build": "rslib",
-    "dev": "rslib rspress dev",
+    "dev": "rspress dev",
     "test": "rstest",
     "test:watch": "rstest --watch",
     "typecheck": "tsc --noEmit",
