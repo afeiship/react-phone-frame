@@ -36,10 +36,13 @@ export default defineConfig({
       port: 4321,
     },
     plugins: [pluginTailwindcss()],
-    // 客户端代码拿不到 process.env，用 define 把 base 注进去
+    // 客户端代码拿不到 process.env，用 define 把 base / dev 标志注进去
     source: {
       define: {
         __DOC_BASE__: JSON.stringify(BASE),
+        // Rspress CLI 在加载本配置前已设好 NODE_ENV（dev=development，其余=production）
+        // 用注入常量代替 import.meta.env.DEV，避免 tsconfig 未设 module 时的 TS1343
+        __DOC_DEV__: JSON.stringify(process.env.NODE_ENV === 'development'),
       },
     },
     resolve: {
