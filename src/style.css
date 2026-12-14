@@ -115,25 +115,8 @@
   height: 0;
 }
 
-/* 胶囊变体：深色描边 + 白色内容区，无状态栏与灵动岛 */
-.react-phone-frame[data-variant='capsule'] {
-  --rpf-capsule-bezel: calc(var(--rpf-width) * 0.02);
-  width: var(--rpf-width);
-  padding: var(--rpf-capsule-bezel);
-  border-radius: calc(var(--rpf-width) * 0.1);
-  box-shadow:
-    0 0 0 1px var(--rpf-shell-edge),
-    0 12px 24px -14px rgb(16 24 40 / 0.45);
-}
-
+/* 胶囊变体：机身样式与 phone 完全一致，唯一区别是不渲染状态栏与灵动岛 */
 .react-phone-frame[data-variant='capsule'] .react-phone-frame__screen {
-  width: 100%;
+  /* 高度交给 height prop 或 children，其余机身尺寸沿用基础样式 */
   aspect-ratio: auto;
-  min-height: calc(var(--rpf-width) * 0.14);
-  border-radius: calc(var(--rpf-width) * 0.085);
-}
-
-.react-phone-frame[data-variant='capsule'] .react-phone-frame__body {
-  box-sizing: border-box;
-  padding: calc(var(--rpf-width) * 0.03) calc(var(--rpf-width) * 0.05);
 }

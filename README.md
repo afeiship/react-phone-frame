@@ -25,7 +25,7 @@ import '@jswork/react-phone-frame/style.css';
 | `time` | `string` | `'9:41'` | 状态栏时间 |
 | `statusBarColor` | `'dark' \| 'light'` | `'dark'` | 状态栏字色，深色页面内容用 `light` |
 | `notch` | `'island' \| 'notch' \| 'none'` | `'island'` | 顶部造型 |
-| `variant` | `'phone' \| 'capsule'` | `'phone'` | 外形；`capsule` 为无状态栏与灵动岛的胶囊容器 |
+| `variant` | `'phone' \| 'capsule'` | `'phone'` | 外形；`capsule` 与 `phone` 共用机身，仅去掉状态栏与灵动岛 |
 | `className` | `string` | — | 附加类名 |
 
 工程侧：**rslib** 打包，**Rspress** 出文档和可交互 demo，**Rstest** 跑测试。文档里的 `` ```jsx preview `` 代码块会被实时编译成组件预览 —— 不需要单独的 example 工程，也不用 iframe 套壳。

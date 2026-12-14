@@ -163,7 +163,7 @@ export default () => {
 
 ## 胶囊形态
 
-`variant="capsule"` 去掉状态栏和灵动岛，只保留深色描边、圆角内容区，适合展示卡片式的页面预览。下面示例用 `width={220} height={400}` 保持接近手机的窄长比例；此时 `statusBar`、`notch`、`time` 不生效，默认高度由 `children` 撑开，传入 `height` 可固定屏幕高度。
+`variant="capsule"` 的机身描边、圆角、投影与 `phone` 完全一致，唯一区别是不渲染顶部状态栏与灵动岛，适合直接展示卡片式页面。下面示例用 `width={220} height={400}` 保持接近手机的窄长比例；此时 `statusBar`、`notch`、`time` 不生效，默认高度由 `children` 撑开，传入 `height` 可固定屏幕高度。
 
 ```jsx preview
 import { PhoneFrame } from '@jswork/react-phone-frame';

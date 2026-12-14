@@ -41,7 +41,7 @@ export interface PhoneFrameProps {
    */
   notch?: 'island' | 'notch' | 'none';
   /**
-   * 外形变体：phone 为 iPhone 机身，capsule 为无状态栏与灵动岛的胶囊容器
+   * 外形变体：phone 为 iPhone 机身；capsule 与其共用机身样式，仅去掉状态栏与灵动岛
    * @default 'phone'
    */
   variant?: 'phone' | 'capsule';
