@@ -33,12 +33,12 @@ test('height 会写成 CSS 变量，未传时不写入', () => {
   expect(el.style.getPropertyValue('--rpf-height')).toBe('400px');
 });
 
-test('statusBar 默认显示 9:41，可关闭', () => {
+test('statusBar 默认显示 09:41，可关闭', () => {
   const { rerender, container } = render(<PhoneFrame />);
-  expect(screen.getByText('9:41')).toBeInTheDocument();
+  expect(screen.getByText('09:41')).toBeInTheDocument();
 
   rerender(<PhoneFrame statusBar={false} />);
-  expect(screen.queryByText('9:41')).toBeNull();
+  expect(screen.queryByText('09:41')).toBeNull();
   expect(container.querySelector('.react-phone-frame__statusbar')).toBeNull();
 });
 
@@ -93,7 +93,7 @@ test('capsule 不渲染状态栏与灵动岛，但仍渲染 children', () => {
     </PhoneFrame>,
   );
   expect(screen.getByText('胶囊内容')).toBeInTheDocument();
-  expect(screen.queryByText('9:41')).toBeNull();
+  expect(screen.queryByText('09:41')).toBeNull();
   expect(container.querySelector('.react-phone-frame__statusbar')).toBeNull();
   expect(container.querySelector('.react-phone-frame__notch')).toBeNull();
 });

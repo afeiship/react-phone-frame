@@ -26,8 +26,8 @@ export interface PhoneFrameProps {
    */
   statusBar?: boolean;
   /**
-   * 状态栏时间
-   * @default '9:41'
+   * 状态栏时间（24 小时制，如 09:41 / 21:41）
+   * @default '09:41'
    */
   time?: string;
   /**
@@ -102,7 +102,7 @@ export const PhoneFrame = ({
   height,
   theme = 'dark',
   statusBar = true,
-  time = '9:41',
+  time = '09:41',
   statusBarColor = 'dark',
   notch = 'island',
   variant = 'phone',

@@ -22,7 +22,7 @@ import '@jswork/react-phone-frame/style.css';
 | `height` | `number` | 自动 | 屏幕高度；不传时 phone 按宽高比换算、capsule 由内容撑开 |
 | `theme` | `'dark' \| 'light'` | `'dark'` | 机身配色 |
 | `statusBar` | `boolean` | `true` | 顶部状态栏 |
-| `time` | `string` | `'9:41'` | 状态栏时间 |
+| `time` | `string` | `'09:41'` | 状态栏时间（24 小时制） |
 | `statusBarColor` | `'dark' \| 'light'` | `'dark'` | 状态栏字色，深色页面内容用 `light` |
 | `notch` | `'island' \| 'notch' \| 'none'` | `'island'` | 顶部造型 |
 | `variant` | `'phone' \| 'capsule'` | `'phone'` | 外形；`capsule` 与 `phone` 共用机身，仅去掉状态栏与灵动岛 |
