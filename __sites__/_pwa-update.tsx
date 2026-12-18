@@ -32,7 +32,7 @@ export default function PwaUpdate() {
       pollInterval={POLL_INTERVAL}
       theme="weiyun"
       lang='zh-CN'
-      position="bottom-right"
+      position="top-right"
     />
   );
 }
