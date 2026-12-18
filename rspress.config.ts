@@ -29,7 +29,7 @@ export default defineConfig({
   // 常驻组件：注册 SW + 挂新版本提示
   globalUIComponents: [path.join(__dirname, '__sites__/_pwa-update.tsx')],
   // 组件不自带样式副作用，文档站自己把样式挂进来
-  globalStyles: path.join(__dirname, 'tailwind.css'),
+  globalStyles: path.join(__dirname, '__sites__', 'tailwind.css'),
   builderConfig: {
     // 避开常见的 3000/5173，文档站本地固定用 4321
     server: {
