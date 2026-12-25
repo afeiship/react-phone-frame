@@ -2,7 +2,7 @@
 
 ## Commands
 
-- `pnpm run build` — 构建库（rslib：ESM + d.ts + css，输出到 `dist/`）
+- `pnpm run build` — 构建库（rslib：ESM + d.ts + css，输出到 `dist/`）；构建后跑 `scripts/check-dist-css.mjs` 校验 `dist/style.css` 结构（括号配对、无重复选择器、无游离声明）并补齐 CSS banner，校验不过则构建失败
 - `pnpm run dev` — Rspress 文档站开发服务器（不是库的 watch 构建），默认端口 4321
 - `pnpm run test` — Rstest + Testing Library，单次运行
 - `pnpm run test:watch` — Rstest 监听模式

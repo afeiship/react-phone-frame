@@ -5,8 +5,9 @@ import { defineConfig } from '@rslib/core';
 
 const pkg = JSON.parse(readFileSync(path.join(process.cwd(), 'package.json'), 'utf8'));
 
-// rslib 内置的 lib 级 banner，js/css/dts 三处各注入一次，不需要额外插件。
-// css 也会覆盖 output.copy 出来的 style.css——它是在产物层注入的，不走依赖图。
+// rslib 内置的 lib 级 banner，js/dts 由 Rspack BannerPlugin 注入；
+// CSS 是 copy-only 静态产物、不经过 BannerPlugin，头部 banner 由
+// scripts/check-dist-css.mjs 在构建后补齐。
 const meta = [pkg.name, `v${pkg.version}`, pkg.license, pkg.homepage || pkg.repository?.url]
   .filter(Boolean)
   .join(' | ');
@@ -16,11 +17,19 @@ export default defineConfig({
   // bundle: false 表示只做语法降级与转译，保留模块结构，产物更贴近源码、便于 tree-shaking
   bundle: false,
   dts: true,
-  banner: { js: BANNER, css: BANNER, dts: BANNER },
+  banner: { js: BANNER, dts: BANNER },
+  source: {
+    // bundleless 默认入口是 `src/**`，会把 src/style.css 也当成 CSS 入口模块，
+    // 和下面 output.copy 的静态拷贝同时写同一个 dist/style.css：两路输出竞争/拼接，
+    // 尾部规则被重复、还会残留截断片段（v1.0.2/1.0.3 产物里的 malformed tail）。
+    // 这里把 CSS 排除出入口，样式只走 copy 这一条路径写入，避免双写。
+    entry: {
+      index: ['./src/**', '!src/**/*.css'],
+    },
+  },
   output: {
     target: 'web',
-    // CSS 必须开压缩：copy 出来的 style.css 是文件级拷贝，只有进了压缩阶段才会被
-    // banner 接管、也才有产物层的 CSS 优化；JS 不压，保持可读便于排查
+    // JS 不压，保持可读便于排查；CSS 走 Lightning CSS 压缩（单一路径写入，无双写竞争）
     minify: { js: false, css: true },
     // 样式单独产出成 dist/style.css，不通过 JS side-effect import 注入；
     // 使用方自己 `import '<pkg>/style.css'`

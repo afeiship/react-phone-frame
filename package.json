@@ -20,7 +20,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "rslib",
+    "build": "rslib && node scripts/check-dist-css.mjs",
     "dev": "rspress dev",
     "test": "rstest",
     "test:watch": "rstest --watch",
